@@ -1,0 +1,16 @@
+name: Enviar borrador
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node enviar-borrador.mjs
+        env:
+          BUNDLE_API_KEY: ${{ secrets.BUNDLE_API_KEY }}
